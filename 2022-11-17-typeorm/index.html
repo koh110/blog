@@ -1,32 +1,21 @@
 <!DOCTYPE html>
-<html lang="ja">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width">
-  <link rel="icon" type="image/svg+xml" href="/favicon.jpg">
-  <title>TypeORM v0.3へのバージョンアップ方法</title>
-  <meta name="description" content="TypeORMのアップデート
+<html lang="ja" class="astro-5GRSW2HI">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width">
+    <link rel="icon" type="image/svg+xml" href="/favicon.jpg">
+    <meta name="description" content="TypeORMのアップデート
 NestJSで利用しているTypeORMのバージョンをv0.2からv0.3に引き上げた。
 v0.3ではかなりの破壊的変更が入っていたため、結構大変な作業だったのでやり方と方針を備忘録にまとめる。
 TypeORM...">
-  <meta property="og:title" content="TypeORM v0.3へのバージョンアップ方法">
-  <meta property="og:image" content="https://blog.koh.dev/ogimg/2022-11-17-typeorm.png">
-  <meta property="og:url" content="https://blog.koh.dev/2022-11-17-typeorm">
-  <meta name="og:description" content="TypeORMのアップデート
-NestJSで利用しているTypeORMのバージョンをv0.2からv0.3に引き上げた。
-v0.3ではかなりの破壊的変更が入っていたため、結構大変な作業だったのでやり方と方針を備忘録にまとめる。
-TypeORM...">
-  <meta property="og:type" content="article">
-  <meta property="og:site_name" content="kohsweblog">
-  <meta name="twitter:card" content="summary_large_image">
-  <!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-ZNBJ1CBWWX"></script>
+    <title>TypeORM v0.3へのバージョンアップ方法</title>
+    <!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-ZNBJ1CBWWX"></script>
 
-<link rel="stylesheet" href="/_astro/_post_.c53320ea.css" />
-<link rel="stylesheet" href="/_astro/_post_.4accc94d.css" /><script type="module">window.dataLayer=window.dataLayer||[];function a(){dataLayer.push(arguments)}a("js",new Date);a("config","G-ZNBJ1CBWWX");
-</script><link rel="stylesheet" href="/_astro/MarkdownLayout.astro_astro_type_style_index_0_lang.598eec69.css" /></head>
-<body>
+  <script src="https://b.st-hatena.com/js/bookmark_button.js" type="text/javascript" async></script><link rel="stylesheet" href="/_astro/index.ec7e4e1e.css" />
+<link rel="stylesheet" href="/_astro/_post_.f9f0872e.css" /><script type="module">window.dataLayer=window.dataLayer||[];function a(){dataLayer.push(arguments)}a("js",new Date);a("config","G-ZNBJ1CBWWX");
+</script><link rel="stylesheet" href="/_astro/MarkdownLayout.astro_astro_type_style_index_0_lang.886f84cf.css" /></head>
   
-  
+<body class="astro-5GRSW2HI">
   <main class="astro-5GRSW2HI">
     <header class="astro-5GRSW2HI">
       <h3 class="astro-5GRSW2HI"><a href="/" class="astro-5GRSW2HI">kohsweblog</a></h3>
@@ -40,14 +29,7 @@ TypeORM...">
         <img src="https://b.st-hatena.com/images/v4/public/entry-button/button-only@2x.png" alt="このエントリーをはてなブックマークに追加" width="20" height="20" style="border: none;" class="astro-5GRSW2HI">
       </a>
     </div>
-    <div class="og astro-5GRSW2HI">
-      <div class="image astro-5GRSW2HI">
-        <img style="max-width:100%" src="/ogimg/2022-11-17-typeorm.png" alt="og image" class="astro-5GRSW2HI">
-        
-      </div>
-    </div>
-    
-  <article class="astro-XSCT23V3">
+    <article class="astro-XSCT23V3">
   <h1 id="typeormのアップデート">TypeORMのアップデート</h1>
 <p>NestJSで利用しているTypeORMのバージョンをv0.2からv0.3に引き上げた。
 v0.3ではかなりの破壊的変更が入っていたため、結構大変な作業だったのでやり方と方針を備忘録にまとめる。</p>
@@ -61,33 +43,33 @@ v0.3ではかなりの破壊的変更が入っていたため、結構大変な�
 <h2 id="connectionからdatasourceに変更">ConnectionからDataSourceに変更</h2>
 <p>データベースへの接続がDataSourceオブジェクトを生成する形に変更された。
 また<code>ormconfig.js</code>ファイルから自動で読み込む仕組みがなくなったため、configファイルを直接importで指定する必要がある。</p>
-<pre is:raw="" class="astro-code github-dark" style="background-color: #24292e; overflow-x: auto;" tabindex="0"><code><span class="line"><span style="color: #F97583">import</span><span style="color: #E1E4E8"> ormconfig </span><span style="color: #F97583">from</span><span style="color: #E1E4E8"> </span><span style="color: #9ECBFF">'./ormconfig'</span><span style="color: #E1E4E8">;</span></span>
+<pre is:raw="" class="astro-code" style="background-color: #0d1117; overflow-x: auto;"><code><span class="line"><span style="color: #FF7B72">import</span><span style="color: #C9D1D9"> ormconfig </span><span style="color: #FF7B72">from</span><span style="color: #C9D1D9"> </span><span style="color: #A5D6FF">'./ormconfig'</span><span style="color: #C9D1D9">;</span></span>
 <span class="line"></span>
-<span class="line"><span style="color: #F97583">const</span><span style="color: #E1E4E8"> </span><span style="color: #79B8FF">dataSource</span><span style="color: #E1E4E8"> </span><span style="color: #F97583">=</span><span style="color: #E1E4E8"> </span><span style="color: #F97583">new</span><span style="color: #E1E4E8"> </span><span style="color: #B392F0">DataSource</span><span style="color: #E1E4E8">(ormconfig);</span></span>
+<span class="line"><span style="color: #FF7B72">const</span><span style="color: #C9D1D9"> </span><span style="color: #79C0FF">dataSource</span><span style="color: #C9D1D9"> </span><span style="color: #FF7B72">=</span><span style="color: #C9D1D9"> </span><span style="color: #FF7B72">new</span><span style="color: #C9D1D9"> </span><span style="color: #D2A8FF">DataSource</span><span style="color: #C9D1D9">(ormconfig);</span></span>
 <span class="line"></span>
-<span class="line"><span style="color: #F97583">await</span><span style="color: #E1E4E8"> dataSource.</span><span style="color: #B392F0">connect</span><span style="color: #E1E4E8">();</span></span></code></pre>
+<span class="line"><span style="color: #FF7B72">await</span><span style="color: #C9D1D9"> dataSource.</span><span style="color: #D2A8FF">connect</span><span style="color: #C9D1D9">();</span></span></code></pre>
 <p>configファイルを直接指定する形式になったので、JavaScript(<code>ormconfig.js</code>)からTypeScript(<code>ormconfig.ts</code>)に置き換えた。</p>
 <p>NestJSのTypeORMモジュールではDataSourceオブジェクトの生成からconnectまでを内部でやってくれている。</p>
-<pre is:raw="" class="astro-code github-dark" style="background-color: #24292e; overflow-x: auto;" tabindex="0"><code><span class="line"><span style="color: #6A737D">// app.module.ts</span></span>
-<span class="line"><span style="color: #F97583">import</span><span style="color: #E1E4E8"> ormconfig </span><span style="color: #F97583">from</span><span style="color: #E1E4E8"> </span><span style="color: #9ECBFF">'./ormconfig'</span><span style="color: #E1E4E8">;</span></span>
+<pre is:raw="" class="astro-code" style="background-color: #0d1117; overflow-x: auto;"><code><span class="line"><span style="color: #8B949E">// app.module.ts</span></span>
+<span class="line"><span style="color: #FF7B72">import</span><span style="color: #C9D1D9"> ormconfig </span><span style="color: #FF7B72">from</span><span style="color: #C9D1D9"> </span><span style="color: #A5D6FF">'./ormconfig'</span><span style="color: #C9D1D9">;</span></span>
 <span class="line"></span>
-<span class="line"><span style="color: #E1E4E8">@</span><span style="color: #B392F0">Module</span><span style="color: #E1E4E8">({</span></span>
-<span class="line"><span style="color: #E1E4E8">  imports: [</span></span>
-<span class="line"><span style="color: #E1E4E8">    TypeOrmModule.</span><span style="color: #B392F0">forRoot</span><span style="color: #E1E4E8">(config), </span><span style="color: #6A737D">// ここで直接ormconfigを指定する形に</span></span>
-<span class="line"><span style="color: #E1E4E8">    </span><span style="color: #F97583">...</span></span>
-<span class="line"><span style="color: #E1E4E8">  ],</span></span>
-<span class="line"><span style="color: #E1E4E8">})</span></span></code></pre>
+<span class="line"><span style="color: #C9D1D9">@</span><span style="color: #D2A8FF">Module</span><span style="color: #C9D1D9">({</span></span>
+<span class="line"><span style="color: #C9D1D9">  imports: [</span></span>
+<span class="line"><span style="color: #C9D1D9">    TypeOrmModule.</span><span style="color: #D2A8FF">forRoot</span><span style="color: #C9D1D9">(config), </span><span style="color: #8B949E">// ここで直接ormconfigを指定する形に</span></span>
+<span class="line"><span style="color: #C9D1D9">    </span><span style="color: #FF7B72">...</span></span>
+<span class="line"><span style="color: #C9D1D9">  ],</span></span>
+<span class="line"><span style="color: #C9D1D9">})</span></span></code></pre>
 <h2 id="customrepositoryの定義方法がobjectに変更">CustomRepositoryの定義方法がobjectに変更</h2>
 <p>元々のCustomRepositoryの定義方法はclassに対してEntityRepositoryデコレータでEntityを紐づける形。</p>
-<pre is:raw="" class="astro-code github-dark" style="background-color: #24292e; overflow-x: auto;" tabindex="0"><code><span class="line"><span style="color: #F97583">import</span><span style="color: #E1E4E8"> { EntityRepository, Repository } </span><span style="color: #F97583">from</span><span style="color: #E1E4E8"> </span><span style="color: #9ECBFF">'typeorm'</span><span style="color: #E1E4E8">;</span></span>
-<span class="line"><span style="color: #F97583">import</span><span style="color: #E1E4E8"> { BarEntity } </span><span style="color: #F97583">from</span><span style="color: #E1E4E8"> </span><span style="color: #9ECBFF">'./bar.entity'</span><span style="color: #E1E4E8">;</span></span>
+<pre is:raw="" class="astro-code" style="background-color: #0d1117; overflow-x: auto;"><code><span class="line"><span style="color: #FF7B72">import</span><span style="color: #C9D1D9"> { EntityRepository, Repository } </span><span style="color: #FF7B72">from</span><span style="color: #C9D1D9"> </span><span style="color: #A5D6FF">'typeorm'</span><span style="color: #C9D1D9">;</span></span>
+<span class="line"><span style="color: #FF7B72">import</span><span style="color: #C9D1D9"> { BarEntity } </span><span style="color: #FF7B72">from</span><span style="color: #C9D1D9"> </span><span style="color: #A5D6FF">'./bar.entity'</span><span style="color: #C9D1D9">;</span></span>
 <span class="line"></span>
-<span class="line"><span style="color: #E1E4E8">@</span><span style="color: #B392F0">EntityRepository</span><span style="color: #E1E4E8">(BarEntity)</span></span>
-<span class="line"><span style="color: #F97583">export</span><span style="color: #E1E4E8"> </span><span style="color: #F97583">class</span><span style="color: #E1E4E8"> </span><span style="color: #B392F0">BarRepository</span><span style="color: #E1E4E8"> </span><span style="color: #F97583">extends</span><span style="color: #E1E4E8"> </span><span style="color: #B392F0">Repository</span><span style="color: #E1E4E8">&#x3C;</span><span style="color: #B392F0">BarEntity</span><span style="color: #E1E4E8">> {</span></span>
-<span class="line"><span style="color: #E1E4E8">  </span><span style="color: #F97583">async</span><span style="color: #E1E4E8"> </span><span style="color: #B392F0">fineBarWithQuery</span><span style="color: #E1E4E8">(</span><span style="color: #FFAB70">query</span><span style="color: #E1E4E8">) {</span></span>
-<span class="line"><span style="color: #E1E4E8">    </span><span style="color: #F97583">...</span></span>
-<span class="line"><span style="color: #E1E4E8">  }</span></span>
-<span class="line"><span style="color: #E1E4E8">}</span></span></code></pre>
+<span class="line"><span style="color: #C9D1D9">@</span><span style="color: #D2A8FF">EntityRepository</span><span style="color: #C9D1D9">(BarEntity)</span></span>
+<span class="line"><span style="color: #FF7B72">export</span><span style="color: #C9D1D9"> </span><span style="color: #FF7B72">class</span><span style="color: #C9D1D9"> </span><span style="color: #FFA657">BarRepository</span><span style="color: #C9D1D9"> </span><span style="color: #FF7B72">extends</span><span style="color: #C9D1D9"> </span><span style="color: #79C0FF">Repository</span><span style="color: #C9D1D9">&#x3C;</span><span style="color: #FFA657">BarEntity</span><span style="color: #C9D1D9">> {</span></span>
+<span class="line"><span style="color: #C9D1D9">  </span><span style="color: #FF7B72">async</span><span style="color: #C9D1D9"> </span><span style="color: #D2A8FF">fineBarWithQuery</span><span style="color: #C9D1D9">(</span><span style="color: #FFA657">query</span><span style="color: #C9D1D9">) {</span></span>
+<span class="line"><span style="color: #C9D1D9">    </span><span style="color: #FF7B72">...</span></span>
+<span class="line"><span style="color: #C9D1D9">  }</span></span>
+<span class="line"><span style="color: #C9D1D9">}</span></span></code></pre>
 <p>これがdataSourceオブジェクトから生成する形に変更になった。</p>
 <p><code>dataSource.getRepository(Entity).extends({ ... })</code></p>
 <p>この書き換えで課題になるのは「dataSoureオブジェクトをどうやってCustomRepositoryファイルに渡すか」という点。</p>
@@ -97,54 +79,54 @@ v0.3ではかなりの破壊的変更が入っていたため、結構大変な�
 <p>そのため、NestJSが生成したdataSourceをCustomRepositoryに渡す必要がある。
 なのでFactoryを作成して、NestJSにはproviderで直接指定する形を採用することにした。</p>
 <p>先ほどのサンプルを書き換えると次のような形になる</p>
-<pre is:raw="" class="astro-code github-dark" style="background-color: #24292e; overflow-x: auto;" tabindex="0"><code><span class="line"><span style="color: #F97583">import</span><span style="color: #E1E4E8"> { DataSource } </span><span style="color: #F97583">from</span><span style="color: #E1E4E8"> </span><span style="color: #9ECBFF">'typeorm'</span><span style="color: #E1E4E8">;</span></span>
-<span class="line"><span style="color: #F97583">import</span><span style="color: #E1E4E8"> { getDataSourceToken, getCustomRepositoryToken } </span><span style="color: #F97583">from</span><span style="color: #E1E4E8"> </span><span style="color: #9ECBFF">'@nestjs/typeorm'</span><span style="color: #E1E4E8">;</span></span>
-<span class="line"><span style="color: #F97583">import</span><span style="color: #E1E4E8"> { FactoryProvider } </span><span style="color: #F97583">from</span><span style="color: #E1E4E8"> </span><span style="color: #9ECBFF">'@nestjs/common'</span><span style="color: #E1E4E8">;</span></span>
-<span class="line"><span style="color: #F97583">import</span><span style="color: #E1E4E8"> { BarEntity } </span><span style="color: #F97583">from</span><span style="color: #E1E4E8"> </span><span style="color: #9ECBFF">'./bar.entity'</span><span style="color: #E1E4E8">;</span></span>
+<pre is:raw="" class="astro-code" style="background-color: #0d1117; overflow-x: auto;"><code><span class="line"><span style="color: #FF7B72">import</span><span style="color: #C9D1D9"> { DataSource } </span><span style="color: #FF7B72">from</span><span style="color: #C9D1D9"> </span><span style="color: #A5D6FF">'typeorm'</span><span style="color: #C9D1D9">;</span></span>
+<span class="line"><span style="color: #FF7B72">import</span><span style="color: #C9D1D9"> { getDataSourceToken, getCustomRepositoryToken } </span><span style="color: #FF7B72">from</span><span style="color: #C9D1D9"> </span><span style="color: #A5D6FF">'@nestjs/typeorm'</span><span style="color: #C9D1D9">;</span></span>
+<span class="line"><span style="color: #FF7B72">import</span><span style="color: #C9D1D9"> { FactoryProvider } </span><span style="color: #FF7B72">from</span><span style="color: #C9D1D9"> </span><span style="color: #A5D6FF">'@nestjs/common'</span><span style="color: #C9D1D9">;</span></span>
+<span class="line"><span style="color: #FF7B72">import</span><span style="color: #C9D1D9"> { BarEntity } </span><span style="color: #FF7B72">from</span><span style="color: #C9D1D9"> </span><span style="color: #A5D6FF">'./bar.entity'</span><span style="color: #C9D1D9">;</span></span>
 <span class="line"></span>
-<span class="line"><span style="color: #6A737D">// classの代わりの型定義</span></span>
-<span class="line"><span style="color: #F97583">export</span><span style="color: #E1E4E8"> </span><span style="color: #F97583">type</span><span style="color: #E1E4E8"> </span><span style="color: #B392F0">BarRepositoryType</span><span style="color: #E1E4E8"> </span><span style="color: #F97583">=</span><span style="color: #E1E4E8"> </span><span style="color: #B392F0">ReturnType</span><span style="color: #E1E4E8">&#x3C;</span><span style="color: #F97583">typeof</span><span style="color: #E1E4E8"> BarRepositoryFactory>;</span></span>
+<span class="line"><span style="color: #8B949E">// classの代わりの型定義</span></span>
+<span class="line"><span style="color: #FF7B72">export</span><span style="color: #C9D1D9"> </span><span style="color: #FF7B72">type</span><span style="color: #C9D1D9"> </span><span style="color: #FFA657">BarRepositoryType</span><span style="color: #C9D1D9"> </span><span style="color: #FF7B72">=</span><span style="color: #C9D1D9"> </span><span style="color: #FFA657">ReturnType</span><span style="color: #C9D1D9">&#x3C;</span><span style="color: #FF7B72">typeof</span><span style="color: #C9D1D9"> BarRepositoryFactory>;</span></span>
 <span class="line"></span>
-<span class="line"><span style="color: #6A737D">// dataSourceを受け取るためのfactory</span></span>
-<span class="line"><span style="color: #F97583">export</span><span style="color: #E1E4E8"> </span><span style="color: #F97583">const</span><span style="color: #E1E4E8"> </span><span style="color: #B392F0">BarRepositoryFactory</span><span style="color: #E1E4E8"> </span><span style="color: #F97583">=</span><span style="color: #E1E4E8"> (</span><span style="color: #FFAB70">dataSource</span><span style="color: #F97583">:</span><span style="color: #E1E4E8"> </span><span style="color: #B392F0">DataSource</span><span style="color: #E1E4E8">) </span><span style="color: #F97583">=></span><span style="color: #E1E4E8"> {</span></span>
-<span class="line"><span style="color: #E1E4E8">  </span><span style="color: #F97583">return</span><span style="color: #E1E4E8"> dataSource.</span><span style="color: #B392F0">getRepository</span><span style="color: #E1E4E8">(BarEntity).</span><span style="color: #B392F0">extend</span><span style="color: #E1E4E8">({</span></span>
-<span class="line"><span style="color: #E1E4E8">    </span><span style="color: #F97583">async</span><span style="color: #E1E4E8"> </span><span style="color: #B392F0">fineBarWithQuery</span><span style="color: #E1E4E8">(</span><span style="color: #FFAB70">query</span><span style="color: #E1E4E8">) {</span></span>
-<span class="line"><span style="color: #E1E4E8">      </span><span style="color: #F97583">...</span></span>
-<span class="line"><span style="color: #E1E4E8">    }</span></span>
-<span class="line"><span style="color: #E1E4E8">  });</span></span>
-<span class="line"><span style="color: #E1E4E8">};</span></span>
+<span class="line"><span style="color: #8B949E">// dataSourceを受け取るためのfactory</span></span>
+<span class="line"><span style="color: #FF7B72">export</span><span style="color: #C9D1D9"> </span><span style="color: #FF7B72">const</span><span style="color: #C9D1D9"> </span><span style="color: #D2A8FF">BarRepositoryFactory</span><span style="color: #C9D1D9"> </span><span style="color: #FF7B72">=</span><span style="color: #C9D1D9"> (</span><span style="color: #FFA657">dataSource</span><span style="color: #FF7B72">:</span><span style="color: #C9D1D9"> </span><span style="color: #FFA657">DataSource</span><span style="color: #C9D1D9">) </span><span style="color: #FF7B72">=></span><span style="color: #C9D1D9"> {</span></span>
+<span class="line"><span style="color: #C9D1D9">  </span><span style="color: #FF7B72">return</span><span style="color: #C9D1D9"> dataSource.</span><span style="color: #D2A8FF">getRepository</span><span style="color: #C9D1D9">(BarEntity).</span><span style="color: #D2A8FF">extend</span><span style="color: #C9D1D9">({</span></span>
+<span class="line"><span style="color: #C9D1D9">    </span><span style="color: #FF7B72">async</span><span style="color: #C9D1D9"> </span><span style="color: #D2A8FF">fineBarWithQuery</span><span style="color: #C9D1D9">(</span><span style="color: #FFA657">query</span><span style="color: #C9D1D9">) {</span></span>
+<span class="line"><span style="color: #C9D1D9">      </span><span style="color: #FF7B72">...</span></span>
+<span class="line"><span style="color: #C9D1D9">    }</span></span>
+<span class="line"><span style="color: #C9D1D9">  });</span></span>
+<span class="line"><span style="color: #C9D1D9">};</span></span>
 <span class="line"></span>
-<span class="line"><span style="color: #6A737D">// NestJSに注入するためProvider</span></span>
-<span class="line"><span style="color: #F97583">export</span><span style="color: #E1E4E8"> </span><span style="color: #F97583">const</span><span style="color: #E1E4E8"> </span><span style="color: #79B8FF">BarRepositoryProvider</span><span style="color: #F97583">:</span><span style="color: #E1E4E8"> </span><span style="color: #B392F0">FactoryProvider</span><span style="color: #E1E4E8">&#x3C;</span><span style="color: #B392F0">BarRepositoryType</span><span style="color: #E1E4E8">> </span><span style="color: #F97583">=</span><span style="color: #E1E4E8"> {</span></span>
-<span class="line"><span style="color: #E1E4E8">  provide: </span><span style="color: #B392F0">getCustomRepositoryToken</span><span style="color: #E1E4E8">(BarRepositoryFactory),</span></span>
-<span class="line"><span style="color: #E1E4E8">  useFactory: BarRepositoryFactory,</span></span>
-<span class="line"><span style="color: #E1E4E8">  inject: [</span><span style="color: #B392F0">getDataSourceToken</span><span style="color: #E1E4E8">()],</span></span>
-<span class="line"><span style="color: #E1E4E8">};</span></span></code></pre>
+<span class="line"><span style="color: #8B949E">// NestJSに注入するためProvider</span></span>
+<span class="line"><span style="color: #FF7B72">export</span><span style="color: #C9D1D9"> </span><span style="color: #FF7B72">const</span><span style="color: #C9D1D9"> </span><span style="color: #79C0FF">BarRepositoryProvider</span><span style="color: #FF7B72">:</span><span style="color: #C9D1D9"> </span><span style="color: #FFA657">FactoryProvider</span><span style="color: #C9D1D9">&#x3C;</span><span style="color: #FFA657">BarRepositoryType</span><span style="color: #C9D1D9">> </span><span style="color: #FF7B72">=</span><span style="color: #C9D1D9"> {</span></span>
+<span class="line"><span style="color: #C9D1D9">  provide: </span><span style="color: #D2A8FF">getCustomRepositoryToken</span><span style="color: #C9D1D9">(BarRepositoryFactory),</span></span>
+<span class="line"><span style="color: #C9D1D9">  useFactory: BarRepositoryFactory,</span></span>
+<span class="line"><span style="color: #C9D1D9">  inject: [</span><span style="color: #D2A8FF">getDataSourceToken</span><span style="color: #C9D1D9">()],</span></span>
+<span class="line"><span style="color: #C9D1D9">};</span></span></code></pre>
 <p>NestJSがわは元々<code>TypeOrmModule.forFeature([...])</code>の引数にCustomRepositoryのクラスを指定することで自動的にDIなどができた。</p>
-<pre is:raw="" class="astro-code github-dark" style="background-color: #24292e; overflow-x: auto;" tabindex="0"><code><span class="line"><span style="color: #F97583">import</span><span style="color: #E1E4E8"> { TypeOrmModule } </span><span style="color: #F97583">from</span><span style="color: #E1E4E8"> </span><span style="color: #9ECBFF">'@nestjs/typeorm'</span><span style="color: #E1E4E8">;</span></span>
-<span class="line"><span style="color: #F97583">import</span><span style="color: #E1E4E8"> { BarRepository } </span><span style="color: #F97583">from</span><span style="color: #E1E4E8"> </span><span style="color: #9ECBFF">'./bar.repository'</span><span style="color: #E1E4E8">;</span></span>
+<pre is:raw="" class="astro-code" style="background-color: #0d1117; overflow-x: auto;"><code><span class="line"><span style="color: #FF7B72">import</span><span style="color: #C9D1D9"> { TypeOrmModule } </span><span style="color: #FF7B72">from</span><span style="color: #C9D1D9"> </span><span style="color: #A5D6FF">'@nestjs/typeorm'</span><span style="color: #C9D1D9">;</span></span>
+<span class="line"><span style="color: #FF7B72">import</span><span style="color: #C9D1D9"> { BarRepository } </span><span style="color: #FF7B72">from</span><span style="color: #C9D1D9"> </span><span style="color: #A5D6FF">'./bar.repository'</span><span style="color: #C9D1D9">;</span></span>
 <span class="line"></span>
-<span class="line"><span style="color: #E1E4E8">@</span><span style="color: #B392F0">Module</span><span style="color: #E1E4E8">({</span></span>
-<span class="line"><span style="color: #E1E4E8">  imports: [</span></span>
-<span class="line"><span style="color: #E1E4E8">    TypeOrmModule.</span><span style="color: #B392F0">forFeature</span><span style="color: #E1E4E8">([BarRepository]),</span></span>
-<span class="line"><span style="color: #E1E4E8">  ],</span></span>
-<span class="line"><span style="color: #E1E4E8">  providers: [FooService]</span></span>
-<span class="line"><span style="color: #E1E4E8">})</span></span>
-<span class="line"><span style="color: #F97583">export</span><span style="color: #E1E4E8"> </span><span style="color: #F97583">class</span><span style="color: #E1E4E8"> </span><span style="color: #B392F0">FooModule</span><span style="color: #E1E4E8"> {}</span></span></code></pre>
+<span class="line"><span style="color: #C9D1D9">@</span><span style="color: #D2A8FF">Module</span><span style="color: #C9D1D9">({</span></span>
+<span class="line"><span style="color: #C9D1D9">  imports: [</span></span>
+<span class="line"><span style="color: #C9D1D9">    TypeOrmModule.</span><span style="color: #D2A8FF">forFeature</span><span style="color: #C9D1D9">([BarRepository]),</span></span>
+<span class="line"><span style="color: #C9D1D9">  ],</span></span>
+<span class="line"><span style="color: #C9D1D9">  providers: [FooService]</span></span>
+<span class="line"><span style="color: #C9D1D9">})</span></span>
+<span class="line"><span style="color: #FF7B72">export</span><span style="color: #C9D1D9"> </span><span style="color: #FF7B72">class</span><span style="color: #C9D1D9"> </span><span style="color: #FFA657">FooModule</span><span style="color: #C9D1D9"> {}</span></span></code></pre>
 <p>今回のアップデートでforFeatureへの指定ができなくなってしまったため、providersで直接指定する形に変更する。</p>
-<pre is:raw="" class="astro-code github-dark" style="background-color: #24292e; overflow-x: auto;" tabindex="0"><code><span class="line"><span style="color: #F97583">import</span><span style="color: #E1E4E8"> { TypeOrmModule, getDataSourceToken } </span><span style="color: #F97583">from</span><span style="color: #E1E4E8"> </span><span style="color: #9ECBFF">'@nestjs/typeorm'</span><span style="color: #E1E4E8">;</span></span>
-<span class="line"><span style="color: #F97583">import</span><span style="color: #E1E4E8"> { BarRepositoryProvider } </span><span style="color: #F97583">from</span><span style="color: #E1E4E8"> </span><span style="color: #9ECBFF">'./bar.repository'</span><span style="color: #E1E4E8">;</span></span>
+<pre is:raw="" class="astro-code" style="background-color: #0d1117; overflow-x: auto;"><code><span class="line"><span style="color: #FF7B72">import</span><span style="color: #C9D1D9"> { TypeOrmModule, getDataSourceToken } </span><span style="color: #FF7B72">from</span><span style="color: #C9D1D9"> </span><span style="color: #A5D6FF">'@nestjs/typeorm'</span><span style="color: #C9D1D9">;</span></span>
+<span class="line"><span style="color: #FF7B72">import</span><span style="color: #C9D1D9"> { BarRepositoryProvider } </span><span style="color: #FF7B72">from</span><span style="color: #C9D1D9"> </span><span style="color: #A5D6FF">'./bar.repository'</span><span style="color: #C9D1D9">;</span></span>
 <span class="line"></span>
-<span class="line"><span style="color: #E1E4E8">@</span><span style="color: #B392F0">Module</span><span style="color: #E1E4E8">({</span></span>
-<span class="line"><span style="color: #E1E4E8">  imports: [</span></span>
-<span class="line"><span style="color: #E1E4E8">    TypeOrmModule.</span><span style="color: #B392F0">forFeature</span><span style="color: #E1E4E8">([])</span></span>
-<span class="line"><span style="color: #E1E4E8">  ],</span></span>
-<span class="line"><span style="color: #E1E4E8">  providers: [</span></span>
-<span class="line"><span style="color: #E1E4E8">    FooService,</span></span>
-<span class="line"><span style="color: #E1E4E8">    BarRepositoryProvider</span></span>
-<span class="line"><span style="color: #E1E4E8">  ]</span></span>
-<span class="line"><span style="color: #E1E4E8">})</span></span>
-<span class="line"><span style="color: #F97583">export</span><span style="color: #E1E4E8"> </span><span style="color: #F97583">class</span><span style="color: #E1E4E8"> </span><span style="color: #B392F0">FooModule</span><span style="color: #E1E4E8"> {}</span></span></code></pre>
+<span class="line"><span style="color: #C9D1D9">@</span><span style="color: #D2A8FF">Module</span><span style="color: #C9D1D9">({</span></span>
+<span class="line"><span style="color: #C9D1D9">  imports: [</span></span>
+<span class="line"><span style="color: #C9D1D9">    TypeOrmModule.</span><span style="color: #D2A8FF">forFeature</span><span style="color: #C9D1D9">([])</span></span>
+<span class="line"><span style="color: #C9D1D9">  ],</span></span>
+<span class="line"><span style="color: #C9D1D9">  providers: [</span></span>
+<span class="line"><span style="color: #C9D1D9">    FooService,</span></span>
+<span class="line"><span style="color: #C9D1D9">    BarRepositoryProvider</span></span>
+<span class="line"><span style="color: #C9D1D9">  ]</span></span>
+<span class="line"><span style="color: #C9D1D9">})</span></span>
+<span class="line"><span style="color: #FF7B72">export</span><span style="color: #C9D1D9"> </span><span style="color: #FF7B72">class</span><span style="color: #C9D1D9"> </span><span style="color: #FFA657">FooModule</span><span style="color: #C9D1D9"> {}</span></span></code></pre>
 <p>Providerに直接指定するためには、どのインスタンスが同一のものかを判定するためにprovideに一意な文字列が必要になる。
 TypeORMモジュールのコードを読んでみると、classの頃は<code>class.name</code>を内部的に参照していた。</p>
 <p>同様にFactoryのnameを一意な値として利用すればよいかと考えたが、コードを読んでいたらたまたまTypeORM側に<code>getCustomRepositoryToken</code>というutilメソッドが用意されているのを発見したのでそちらを利用する形にした。</p>
@@ -153,41 +135,41 @@ TypeORMモジュールのコードを読んでみると、classの頃は<code>cl
 <p>NestJSの内部で生成されたDataSourceをFactoryの引数に与えるためには<code>getDataSourceToken</code>を利用する。</p>
 <p><a href="https://github.com/nestjs/typeorm/blob/9432329a7c5da4e5866af3b8ed2ef712c909e931/lib/common/typeorm.utils.ts#L74-L87">getDataSourceToken</a></p>
 <p><code>getDataSourceToken</code>をinjectに与える事で、NestJSのセットアップ時に<code>BarRepositoryFactory</code>に内部で生成されたdataSourceの参照が注入される。</p>
-<pre is:raw="" class="astro-code github-dark" style="background-color: #24292e; overflow-x: auto;" tabindex="0"><code><span class="line"><span style="color: #6A737D">// NestJSに注入するためProvider</span></span>
-<span class="line"><span style="color: #F97583">export</span><span style="color: #E1E4E8"> </span><span style="color: #F97583">const</span><span style="color: #E1E4E8"> </span><span style="color: #79B8FF">BarRepositoryProvider</span><span style="color: #F97583">:</span><span style="color: #E1E4E8"> </span><span style="color: #B392F0">FactoryProvider</span><span style="color: #E1E4E8">&#x3C;</span><span style="color: #B392F0">BarRepositoryType</span><span style="color: #E1E4E8">> </span><span style="color: #F97583">=</span><span style="color: #E1E4E8"> {</span></span>
-<span class="line"><span style="color: #E1E4E8">  provide: </span><span style="color: #B392F0">getCustomRepositoryToken</span><span style="color: #E1E4E8">(BarRepositoryFactory),</span></span>
-<span class="line"><span style="color: #E1E4E8">  useFactory: BarRepositoryFactory,</span></span>
-<span class="line"><span style="color: #E1E4E8">  inject: [</span><span style="color: #B392F0">getDataSourceToken</span><span style="color: #E1E4E8">()],</span></span>
-<span class="line"><span style="color: #E1E4E8">};</span></span></code></pre>
+<pre is:raw="" class="astro-code" style="background-color: #0d1117; overflow-x: auto;"><code><span class="line"><span style="color: #8B949E">// NestJSに注入するためProvider</span></span>
+<span class="line"><span style="color: #FF7B72">export</span><span style="color: #C9D1D9"> </span><span style="color: #FF7B72">const</span><span style="color: #C9D1D9"> </span><span style="color: #79C0FF">BarRepositoryProvider</span><span style="color: #FF7B72">:</span><span style="color: #C9D1D9"> </span><span style="color: #FFA657">FactoryProvider</span><span style="color: #C9D1D9">&#x3C;</span><span style="color: #FFA657">BarRepositoryType</span><span style="color: #C9D1D9">> </span><span style="color: #FF7B72">=</span><span style="color: #C9D1D9"> {</span></span>
+<span class="line"><span style="color: #C9D1D9">  provide: </span><span style="color: #D2A8FF">getCustomRepositoryToken</span><span style="color: #C9D1D9">(BarRepositoryFactory),</span></span>
+<span class="line"><span style="color: #C9D1D9">  useFactory: BarRepositoryFactory,</span></span>
+<span class="line"><span style="color: #C9D1D9">  inject: [</span><span style="color: #D2A8FF">getDataSourceToken</span><span style="color: #C9D1D9">()],</span></span>
+<span class="line"><span style="color: #C9D1D9">};</span></span></code></pre>
 <p>最後にCustomRepositoryを使ってたServiceの改修をする。</p>
 <p>元々はimportしたclassをそのままコンストラクタに指定してするとNestJSが判断してDIしてくれていた。</p>
-<pre is:raw="" class="astro-code github-dark" style="background-color: #24292e; overflow-x: auto;" tabindex="0"><code><span class="line"><span style="color: #F97583">import</span><span style="color: #E1E4E8"> { Injectable } </span><span style="color: #F97583">from</span><span style="color: #E1E4E8"> </span><span style="color: #9ECBFF">'@nestjs/common'</span><span style="color: #E1E4E8">;</span></span>
-<span class="line"><span style="color: #F97583">import</span><span style="color: #E1E4E8"> { BarRepository } </span><span style="color: #F97583">from</span><span style="color: #E1E4E8"> </span><span style="color: #9ECBFF">'./bar.repository'</span><span style="color: #E1E4E8">;</span></span>
+<pre is:raw="" class="astro-code" style="background-color: #0d1117; overflow-x: auto;"><code><span class="line"><span style="color: #FF7B72">import</span><span style="color: #C9D1D9"> { Injectable } </span><span style="color: #FF7B72">from</span><span style="color: #C9D1D9"> </span><span style="color: #A5D6FF">'@nestjs/common'</span><span style="color: #C9D1D9">;</span></span>
+<span class="line"><span style="color: #FF7B72">import</span><span style="color: #C9D1D9"> { BarRepository } </span><span style="color: #FF7B72">from</span><span style="color: #C9D1D9"> </span><span style="color: #A5D6FF">'./bar.repository'</span><span style="color: #C9D1D9">;</span></span>
 <span class="line"></span>
-<span class="line"><span style="color: #F97583">export</span><span style="color: #E1E4E8"> </span><span style="color: #F97583">class</span><span style="color: #E1E4E8"> </span><span style="color: #B392F0">FooService</span><span style="color: #E1E4E8"> {</span></span>
-<span class="line"><span style="color: #E1E4E8">  </span><span style="color: #F97583">constructor</span><span style="color: #E1E4E8">(</span></span>
-<span class="line"><span style="color: #E1E4E8">    </span><span style="color: #F97583">private</span><span style="color: #E1E4E8"> </span><span style="color: #FFAB70">repository</span><span style="color: #F97583">:</span><span style="color: #E1E4E8"> </span><span style="color: #B392F0">BarRepository</span></span>
-<span class="line"><span style="color: #E1E4E8">  ) {}</span></span>
-<span class="line"><span style="color: #E1E4E8">}</span></span></code></pre>
+<span class="line"><span style="color: #FF7B72">export</span><span style="color: #C9D1D9"> </span><span style="color: #FF7B72">class</span><span style="color: #C9D1D9"> </span><span style="color: #FFA657">FooService</span><span style="color: #C9D1D9"> {</span></span>
+<span class="line"><span style="color: #C9D1D9">  </span><span style="color: #FF7B72">constructor</span><span style="color: #C9D1D9">(</span></span>
+<span class="line"><span style="color: #C9D1D9">    </span><span style="color: #FF7B72">private</span><span style="color: #C9D1D9"> </span><span style="color: #FFA657">repository</span><span style="color: #FF7B72">:</span><span style="color: #C9D1D9"> </span><span style="color: #FFA657">BarRepository</span></span>
+<span class="line"><span style="color: #C9D1D9">  ) {}</span></span>
+<span class="line"><span style="color: #C9D1D9">}</span></span></code></pre>
 <p>これを明示的にDI指定するためにInjectアノテーションに直接<code>getCustomRepositoryToken</code>とFactoryから生成した文字列を与える。
 これでprovidersの中で指定したprovideと文字列が一致するのでDIされるようになる。</p>
-<pre is:raw="" class="astro-code github-dark" style="background-color: #24292e; overflow-x: auto;" tabindex="0"><code><span class="line"><span style="color: #F97583">import</span><span style="color: #E1E4E8"> { Injectable, Inject } </span><span style="color: #F97583">from</span><span style="color: #E1E4E8"> </span><span style="color: #9ECBFF">'@nestjs/common'</span><span style="color: #E1E4E8">;</span></span>
-<span class="line"><span style="color: #F97583">import</span><span style="color: #E1E4E8"> { getCustomRepositoryToken } </span><span style="color: #F97583">from</span><span style="color: #E1E4E8"> </span><span style="color: #9ECBFF">'@nestjs/typeorm'</span><span style="color: #E1E4E8">;</span></span>
+<pre is:raw="" class="astro-code" style="background-color: #0d1117; overflow-x: auto;"><code><span class="line"><span style="color: #FF7B72">import</span><span style="color: #C9D1D9"> { Injectable, Inject } </span><span style="color: #FF7B72">from</span><span style="color: #C9D1D9"> </span><span style="color: #A5D6FF">'@nestjs/common'</span><span style="color: #C9D1D9">;</span></span>
+<span class="line"><span style="color: #FF7B72">import</span><span style="color: #C9D1D9"> { getCustomRepositoryToken } </span><span style="color: #FF7B72">from</span><span style="color: #C9D1D9"> </span><span style="color: #A5D6FF">'@nestjs/typeorm'</span><span style="color: #C9D1D9">;</span></span>
 <span class="line"></span>
-<span class="line"><span style="color: #F97583">import</span><span style="color: #E1E4E8"> {</span></span>
-<span class="line"><span style="color: #E1E4E8">  BarRepositoryFactory,</span></span>
-<span class="line"><span style="color: #E1E4E8">  BarRepositoryType</span></span>
-<span class="line"><span style="color: #E1E4E8">} </span><span style="color: #F97583">from</span><span style="color: #E1E4E8"> </span><span style="color: #9ECBFF">'./bar.repository'</span><span style="color: #E1E4E8">;</span></span>
+<span class="line"><span style="color: #FF7B72">import</span><span style="color: #C9D1D9"> {</span></span>
+<span class="line"><span style="color: #C9D1D9">  BarRepositoryFactory,</span></span>
+<span class="line"><span style="color: #C9D1D9">  BarRepositoryType</span></span>
+<span class="line"><span style="color: #C9D1D9">} </span><span style="color: #FF7B72">from</span><span style="color: #C9D1D9"> </span><span style="color: #A5D6FF">'./bar.repository'</span><span style="color: #C9D1D9">;</span></span>
 <span class="line"></span>
-<span class="line"><span style="color: #F97583">export</span><span style="color: #E1E4E8"> </span><span style="color: #F97583">class</span><span style="color: #E1E4E8"> </span><span style="color: #B392F0">FooService</span><span style="color: #E1E4E8"> {</span></span>
-<span class="line"><span style="color: #E1E4E8">  </span><span style="color: #F97583">constructor</span><span style="color: #E1E4E8">(</span></span>
-<span class="line"><span style="color: #E1E4E8">    @</span><span style="color: #B392F0">Inject</span><span style="color: #E1E4E8">(BarRepositoryInjectName)</span></span>
-<span class="line"><span style="color: #E1E4E8">    </span><span style="color: #F97583">private</span><span style="color: #E1E4E8"> </span><span style="color: #FFAB70">repository</span><span style="color: #F97583">:</span><span style="color: #E1E4E8"> </span><span style="color: #B392F0">BarRepositoryType</span><span style="color: #E1E4E8"> </span><span style="color: #6A737D">// classじゃなくなったのでFactoryのReturnTypeで返ってきたオブジェクトを型にする</span></span>
-<span class="line"><span style="color: #E1E4E8">  ) {}</span></span>
-<span class="line"><span style="color: #E1E4E8">}</span></span></code></pre>
-<pre is:raw="" class="astro-code github-dark" style="background-color: #24292e; overflow-x: auto;" tabindex="0"><code><span class="line"><span style="color: #F97583">const</span><span style="color: #E1E4E8"> </span><span style="color: #79B8FF">repo</span><span style="color: #E1E4E8"> </span><span style="color: #F97583">=</span><span style="color: #E1E4E8"> </span><span style="color: #B392F0">getManager</span><span style="color: #E1E4E8">().</span><span style="color: #B392F0">getCustomRepository</span><span style="color: #E1E4E8">(BarRepository);</span></span>
-<span class="line"><span style="color: #F97583">---</span></span>
-<span class="line"><span style="color: #F97583">const</span><span style="color: #E1E4E8"> </span><span style="color: #79B8FF">repo</span><span style="color: #E1E4E8"> </span><span style="color: #F97583">=</span><span style="color: #E1E4E8"> dataSource.manager.</span><span style="color: #B392F0">withRepository</span><span style="color: #E1E4E8">(BarRepository);</span></span></code></pre>
+<span class="line"><span style="color: #FF7B72">export</span><span style="color: #C9D1D9"> </span><span style="color: #FF7B72">class</span><span style="color: #C9D1D9"> </span><span style="color: #FFA657">FooService</span><span style="color: #C9D1D9"> {</span></span>
+<span class="line"><span style="color: #C9D1D9">  </span><span style="color: #FF7B72">constructor</span><span style="color: #C9D1D9">(</span></span>
+<span class="line"><span style="color: #C9D1D9">    @</span><span style="color: #D2A8FF">Inject</span><span style="color: #C9D1D9">(BarRepositoryInjectName)</span></span>
+<span class="line"><span style="color: #C9D1D9">    </span><span style="color: #FF7B72">private</span><span style="color: #C9D1D9"> </span><span style="color: #FFA657">repository</span><span style="color: #FF7B72">:</span><span style="color: #C9D1D9"> </span><span style="color: #FFA657">BarRepositoryType</span><span style="color: #C9D1D9"> </span><span style="color: #8B949E">// classじゃなくなったのでFactoryのReturnTypeで返ってきたオブジェクトを型にする</span></span>
+<span class="line"><span style="color: #C9D1D9">  ) {}</span></span>
+<span class="line"><span style="color: #C9D1D9">}</span></span></code></pre>
+<pre is:raw="" class="astro-code" style="background-color: #0d1117; overflow-x: auto;"><code><span class="line"><span style="color: #FF7B72">const</span><span style="color: #C9D1D9"> </span><span style="color: #79C0FF">repo</span><span style="color: #C9D1D9"> </span><span style="color: #FF7B72">=</span><span style="color: #C9D1D9"> </span><span style="color: #D2A8FF">getManager</span><span style="color: #C9D1D9">().</span><span style="color: #D2A8FF">getCustomRepository</span><span style="color: #C9D1D9">(BarRepository);</span></span>
+<span class="line"><span style="color: #FF7B72">---</span></span>
+<span class="line"><span style="color: #FF7B72">const</span><span style="color: #C9D1D9"> </span><span style="color: #79C0FF">repo</span><span style="color: #C9D1D9"> </span><span style="color: #FF7B72">=</span><span style="color: #C9D1D9"> dataSource.manager.</span><span style="color: #D2A8FF">withRepository</span><span style="color: #C9D1D9">(BarRepository);</span></span></code></pre>
 <h2 id="findのwhere条件を変更">findのwhere条件を変更</h2>
 <p>動的にfind条件を変更するメソッドで <code>{ id: undefined }</code> になるパターンがあった。</p>
 <p>この時、v0.2では空配列（=該当なし）として扱われていたが、v0.3ではデータ全件（=条件の指定なし）にさらっと変更されていた。（ドキュメントに記載見当たらず）</p>
@@ -201,19 +183,16 @@ TypeORMモジュールのコードを読んでみると、classの頃は<code>cl
 <p>v0のアプリケーションなので破壊的変更が加わるのは仕方ないとは思うが、もう少しmigrationのコストが低くないと脱落する人が出てきそうという感想をもった。</p>
 <p>NestJSではTypeORMが標準的な扱いを受けているところもあるので、今後もカジュアルに破壊的変更がされるとなると少し採用に慎重な姿勢を持ってしまいそうである。</p>
 </article>
-
     <hr class="astro-5GRSW2HI">
     <ul class="post-selector astro-5GRSW2HI">
      <li class="astro-5GRSW2HI"><a rel="prev" href="/2022-07-02-jest-speedup" class="astro-5GRSW2HI"> ← jestでDBありのテストを高速化する</a></li>
      <li class="astro-5GRSW2HI"><a rel="next" href="/2023-01-26-nodejs-book" class="astro-5GRSW2HI">実践Node.js入門という本が出ます → </a></li>
     </ul>
-    <footer class="astro-SZ7XMLTE">
-  © 2023,
-  <a href="https://koh.dev" target="_blank" class="astro-SZ7XMLTE">
-    kohsweb
-  </a>
-</footer>
+    <footer class="astro-5GRSW2HI">
+      © 2026, 
+      <a href="https://koh.dev" target="_blank" class="astro-5GRSW2HI">
+        kohsweb
+      </a>
+    </footer>
   </main>
-
-  <script src="https://b.st-hatena.com/js/bookmark_button.js" type="text/javascript" async></script>
 </body></html>
