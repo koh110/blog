@@ -2,24 +2,58 @@ name: Deploy to Cloudflare
 
 on:
   push:
-    branches: 
+    branches:
       - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: blog-worker-production
+  cancel-in-progress: false
 
 jobs:
   deploy:
-    runs-on: ubuntu-latest
     name: Deploy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v3
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          node-version: '22'
-          cache: 'npm'
-      - name: build
-        run: npm ci && npm run build -w astro
-      - name: Deploy Cloudflare
-        uses: cloudflare/wrangler-action@v3
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: deploy --minify
+          node-version: '26'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Astro site
+        run: npm run build
+
+      - name: Ensure this release is still the main tip
+        run: |
+          set -euo pipefail
+          main_sha="$(git ls-remote origin refs/heads/main | cut -f1)"
+          if [ "$main_sha" != "$GITHUB_SHA" ]; then
+            echo "Refusing to deploy a superseded main commit." >&2
+            exit 1
+          fi
+
+      - name: Deploy blog-worker with cf
+        run: npm run deploy -- --message "$GITHUB_SHA"
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+      - name: Verify the public blog responds
+        run: |
+          set -euo pipefail
+          body="$RUNNER_TEMP/blog-home.html"
+          status="$(curl --fail-with-body --silent --show-error --max-time 30 \
+            --output "$body" --write-out '%{http_code}' \
+            "https://blog.koh.dev/?deploy-check=${GITHUB_SHA}")"
+          test "$status" = '200'
+          grep -Eiq '<title[^>]*>[[:space:]]*kohsweblog[[:space:]]*</title>' "$body"
