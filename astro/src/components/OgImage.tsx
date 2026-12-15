@@ -15,6 +15,7 @@ export default function OgImage({ title }: Props) {
     <div style={{
       width: '100%',
       height: '100%',
+      boxSizing: 'border-box',
       color: 'black',
       background: 'linear-gradient(45deg, #37beb0, #1f2aa6ab)',
       padding: '2.5em',
